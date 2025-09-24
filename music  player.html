@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Music Player Design</title>
+        <link rel="stylesheet" href="./music.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+    <body>
+        <div class="box">
+            <div class="music-player">
+                <!-- icons -->
+                <nav>
+                    <div class="circle">
+                        <i class="fa-solid fa-angle-left"></i>
+                    </div>
+                    <div class="circle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                </nav>
+                <img src="./singer image.webp" class="song-image">
+                <h1>Munbe Vaa...</h1>
+                <p>Shreya Ghoshal</p>
+                
+                <!-- Audio -->
+                
+                <audio  id="song">
+                    <source src="./Munbe Vaa - song.mp3" type="audio/mpeg">
+                </audio>
+                
+                <input type="range" value="0" id="progress">
+                <div class="controls">
+                    <div><i class="fa-solid fa-backward"></i></div>
+                    <div onclick="playPause()"><i class="fa-solid fa-play" id="controlIcon"></i></div>
+                    <div><i class="fa-solid fa-forward"></i></div>
+                    
+                </div>
+            </div>
+        </div>
+        <script>
+            let progress = document.getElementById("progress");
+            let song = document.getElementById("song");
+            let controlIcon = document.getElementById("controlIcon");
+
+
+            song.onloadedmetadata = function(){
+                progress.max = song.duration;
+                progress.value = song.currentTime;
+            }
+
+            function playPause(){
+                if(controlIcon.classList.contains("fa-pause")){
+                    song.pause();
+                    controlIcon.classList.remove("fa-pause");
+                    controlIcon.classList.add("fa-play");
+                    
+                }
+                else{
+                    song.play();
+                    controlIcon.classList.add("fa-pause");
+                    controlIcon.classList.remove("fa-play");
+                }
+
+            }
+            
+            if(song.play()){
+                setInterval(()=>{
+                    progress.value = song.currentTime;
+                },500);
+                    
+
+            }
+
+            progress.onchange = function(){
+                song.play();
+                song.currentTime = progress.value;
+                controlIcon.classList.add("fa-pause");
+                controlIcon.classList.remove("fa-play");
+
+                
+            }
+        </script>
+
+
+
+    </body>
+</html>
